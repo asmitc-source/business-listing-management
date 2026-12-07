@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { FOOTER, SITE } from "@/lib/site";
+import { FOOTER, SITE, SOCIAL_LINKS } from "@/lib/site";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import type { FileRouteTypes } from "@/routeTree.gen";
@@ -14,6 +14,20 @@ export function SiteFooter() {
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted">{SITE.oneLiner}</p>
           <p className="mt-4 text-sm text-faint">{SITE.email}</p>
+          <ul aria-label="Follow us" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {SOCIAL_LINKS.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="cursor-pointer text-sm text-ink-soft underline-offset-2 transition-colors hover:text-ink hover:underline focus-visible:text-ink focus-visible:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <Button asChild size="md" className="mt-5">
             <Link to="/trial">Start free trial</Link>
           </Button>

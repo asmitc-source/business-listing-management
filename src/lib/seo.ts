@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SITE, SOCIAL_LINKS } from "@/lib/site";
 import { deploymentRobotsMeta } from "@/lib/public-host";
 
 export const INDEXABLE_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -221,6 +221,7 @@ export function orgJsonLd() {
     founder: { "@type": "Person", name: SITE.author },
     logo: `${SITE.domain}/icon-512.png`,
     image: defaultShareImage(),
+    sameAs: SOCIAL_LINKS.map((item) => item.href),
   };
 }
 

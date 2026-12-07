@@ -16,6 +16,13 @@ export const SITE = {
   editorial: "BLM Editorial",
 } as const;
 
+export const SOCIAL_LINKS = [
+  { label: "X", href: "https://x.com/BLMHub" },
+  { label: "Pinterest", href: "https://pin.it/7E5VsYuWO" },
+  { label: "Reddit", href: "https://www.reddit.com/user/BLMHub/" },
+  { label: "Tumblr", href: "https://www.tumblr.com/blog/thebusinesslistings" },
+] as const;
+
 export const NAV = [
   { href: "/product", label: "Product" },
   { href: "/how-it-works", label: "How it works" },
