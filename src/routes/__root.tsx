@@ -53,6 +53,13 @@ function RootDocument() {
   return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
+        {/* Google tag: GTM-PZTCR7HM */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZTCR7HM" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          }}
+        />
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         {/* Privacy-friendly analytics by Plausible */}
