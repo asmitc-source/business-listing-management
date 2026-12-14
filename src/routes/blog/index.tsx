@@ -66,7 +66,7 @@ function BlogIndex() {
                 </h2>
                 <p className="mt-2 text-sm text-muted">{post.excerpt}</p>
                 <p className="mt-2 text-xs text-faint">
-                  {post.author} · {post.minutes} min
+                  BLM Editorial Team · {post.minutes} min
                 </p>
               </div>
             </Link>

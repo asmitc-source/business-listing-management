@@ -13,7 +13,7 @@ export const SITE = {
   email: "hello@businesslistingmanagement.com",
   salesEmail: "sales@businesslistingmanagement.com",
   author: "Asmit Choudhary",
-  editorial: "BLM Editorial",
+  editorial: "BLM Editorial Team",
 } as const;
 
 export const SOCIAL_LINKS = [

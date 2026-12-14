@@ -60,7 +60,7 @@ function asArticle(row: Record<string, unknown>): CmsArticle {
     meta_title: String(row.meta_title ?? ""),
     canonical_url: String(row.canonical_url ?? ""),
     body_html: String(row.body_html ?? ""),
-    author: String(row.author ?? SITE.editorial),
+    author: SITE.editorial,
     tags: tagsFrom(row.tags),
     category: String(row.category ?? ""),
     kind: (String(row.kind ?? "article") as ArticleKind) || "article",
@@ -544,7 +544,7 @@ export async function saveArticle(input: ArticleInput) {
     meta_title,
     canonical_url,
     body_html: input.body_html,
-    author: input.author,
+    author: SITE.editorial,
     tags: input.tags.join(","),
     category,
     kind: input.kind,
@@ -670,7 +670,7 @@ export async function saveArticle(input: ArticleInput) {
         meta_title = ${meta_title},
         canonical_url = ${canonical_url},
         body_html = ${input.body_html},
-        author = ${input.author},
+        author = ${SITE.editorial},
         tags = ${tags},
         category = ${category},
         kind = ${input.kind},
@@ -691,7 +691,7 @@ export async function saveArticle(input: ArticleInput) {
         answer = ${input.answer},
         description = ${input.description},
         body_html = ${input.body_html},
-        author = ${input.author},
+        author = ${SITE.editorial},
         tags = ${tags},
         kind = ${input.kind},
         status = ${input.status},
@@ -711,7 +711,7 @@ export async function saveArticle(input: ArticleInput) {
       )
       values (
         ${resolvedId}, ${input.slug}, ${input.title}, ${input.answer}, ${input.description},
-        ${meta_title}, ${canonical_url}, ${input.body_html}, ${input.author}, ${tags}, ${category},
+        ${meta_title}, ${canonical_url}, ${input.body_html}, ${SITE.editorial}, ${tags}, ${category},
         ${input.kind}, ${input.status}, ${date}, ${published_at}, ${input.minutes}, ${cover_url}, ${cover_alt}
       )
     `;
@@ -723,7 +723,7 @@ export async function saveArticle(input: ArticleInput) {
       )
       values (
         ${resolvedId}, ${input.slug}, ${input.title}, ${input.answer}, ${input.description},
-        ${input.body_html}, ${input.author}, ${tags},
+        ${input.body_html}, ${SITE.editorial}, ${tags},
         ${input.kind}, ${input.status}, ${date}, ${input.minutes}, ${cover_url}
       )
     `;

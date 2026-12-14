@@ -309,7 +309,7 @@ function BuiltBy() {
                 <p className="mt-1 text-sm font-medium text-muted">{SITE.legalName}</p>
               </div>
               <p className="text-sm text-muted">
-                Editorial publishes as {SITE.editorial} when a piece is collaborative.
+                Articles are published by the {SITE.editorial}.
               </p>
             </div>
             <div className="flex flex-col justify-center gap-5 p-8 sm:p-10">

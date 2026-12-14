@@ -89,7 +89,7 @@ function BlogPostPage() {
           path: `/blog/${article.slug}`,
           date: article.date,
           modified: articleModifiedAt(article),
-          author: article.author,
+          author: author.name,
           image: shareImage,
         })}
       />

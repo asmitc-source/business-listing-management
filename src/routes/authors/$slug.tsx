@@ -6,7 +6,7 @@ import { AUTHORS, resolveAuthor } from "@/lib/authors";
 import { loadPublicSite } from "@/lib/cms/public";
 import { pageHead } from "@/lib/seo";
 
-function findAuthor(slug: string) {
+function findAuthor(slug: string): import("@/lib/authors").AuthorProfile | undefined {
   return Object.values(AUTHORS).find((profile) => profile.slug === slug);
 }
 
@@ -41,7 +41,7 @@ function AuthorPage() {
         "@id": url,
         url,
         mainEntity: {
-          "@type": "Person",
+          "@type": "Organization",
           name: author.name,
           description: author.bio,
           url,
