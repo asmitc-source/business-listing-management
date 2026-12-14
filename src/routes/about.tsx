@@ -87,7 +87,6 @@ function AboutPage() {
         <WhyExist />
         <HowWeWork />
         <Independence />
-        <BuiltBy />
         <ClosingCta />
       </main>
     </SiteShell>
@@ -271,77 +270,6 @@ function Independence() {
                 BLM is built and operated as its own software product. Product claims are tied to documented
                 capabilities, published limits, and terms that buyers can verify before they commit.
               </p>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function BuiltBy() {
-  return (
-    <section className="page-wrap pb-16 sm:pb-20" aria-labelledby="built-by-title">
-      <Reveal>
-        <div className="about-built-shell">
-          <div className="about-built-border" aria-hidden="true" />
-          <div className="about-built-card group relative z-[1] grid overflow-hidden rounded-[calc(1.5rem-2px)] bg-cream lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative flex flex-col justify-between gap-8 border-b border-line bg-sand/50 p-8 sm:p-10 lg:border-b-0 lg:border-r">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Built by</p>
-                <div className="mt-6 size-24 overflow-hidden rounded-3xl shadow-soft ring-1 ring-line transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:shadow-lift">
-                  <picture>
-                    <source srcSet="/team/asmit-choudhary.webp" type="image/webp" />
-                    <img
-                      src="/team/asmit-choudhary.jpg"
-                      alt={SITE.author}
-                      width={96}
-                      height={96}
-                      className="size-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                </div>
-                <h2 id="built-by-title" className="mt-6 font-display text-3xl font-semibold tracking-tight text-ink">
-                  {SITE.author}
-                </h2>
-                <p className="mt-1 text-sm font-medium text-muted">{SITE.legalName}</p>
-              </div>
-              <p className="text-sm text-muted">
-                Articles are published by the {SITE.editorial}.
-              </p>
-            </div>
-            <div className="flex flex-col justify-center gap-5 p-8 sm:p-10">
-              <p className="text-[17px] leading-relaxed text-ink-soft">
-                {SITE.author} built BLM. He holds a B.Tech in Mechanical Engineering from IIT Roorkee (2026)
-                and has interned at Ninjacart and Deloitte. His work on BLM focuses on the product, its listing
-                data workflows, and the operating needs of multi-location teams.
-              </p>
-              <p className="text-[17px] leading-relaxed text-ink-soft">
-                The brief is simple: build business listing management software operators actually open on a
-                Monday — not another overlay that rents someone else’s directory graph.
-              </p>
-              <p className="text-[17px] leading-relaxed text-ink-soft">
-                Profiles:{" "}
-                <a
-                  href="https://www.linkedin.com/in/asmit-c/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-ink underline-offset-2 hover:underline"
-                >
-                  LinkedIn
-                </a>
-                .
-              </p>
-              <div className="mt-2 flex flex-wrap gap-3">
-                <Button asChild>
-                  <Link to="/trial">Start free trial</Link>
-                </Button>
-                <Button asChild variant="secondary">
-                  <Link to="/book">Book a call</Link>
-                </Button>
-              </div>
             </div>
           </div>
         </div>
