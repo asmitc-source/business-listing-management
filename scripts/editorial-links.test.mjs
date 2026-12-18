@@ -37,3 +37,7 @@ test("editor cleaning retains manual policy and rel across save", () => {
   assert.match(applyEditorialLinkPolicy(cleanLinkAttributes('<a href="https://unknown.example" data-link-policy="brand">product</a>')), /rel="nofollow"/);
 });
 
+
+test("preserve sibling editorial references and independent review-directory citations", () => {
+  for (const href of ["https://locallistingsmanagement.co/article", "https://miidasu.co/blog/guide", "https://www.g2.com/categories/local-listing-management", "https://www.capterra.com/directory/33515/"]) assert.equal(resolveLinkRel(href, "source"), "");
+});

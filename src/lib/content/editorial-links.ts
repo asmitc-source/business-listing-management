@@ -4,6 +4,7 @@ export type LinkKind = "internal" | "authority" | "brand" | "review";
 
 const INTERNAL = ["businesslistingmanagement.com", "businesslistingmanagement.co", "blm-pied.vercel.app", "blm-nakama8.vercel.app"];
 const AUTHORITY = [
+  "businesslistingmanagement.com", "businesslistingmanagement.co", "locallistingsmanagement.co", "miidasu.co",
   "google.com", "google.co.uk", "google.co.in", "google.ca", "google.com.au", "google.de",
   "developers.google.com", "support.google.com", "schema.org", "w3.org", "ietf.org",
   "wikipedia.org", "wikimedia.org", "doi.org", "crossref.org", "arxiv.org",
@@ -38,6 +39,8 @@ export function classifyLink(href: string, label = ""): LinkKind {
     }
   }
   if (INTERNAL.some(d => domainMatches(host, d))) return "internal";
+  // Neutral directory/review pages are editorial evidence, not the vendor website.
+  if ((domainMatches(host, "g2.com") && /^\/(categories|products)\//i.test(url.pathname)) || (domainMatches(host, "capterra.com") && /^\/(directory|p)\//i.test(url.pathname))) return "authority";
   if (AUTHORITY.some(d => domainMatches(host, d)) || /\.(?:gov|edu|mil)(?:\.[a-z]{2})?$|\.(?:gov|ac)\.[a-z]{2}$/.test(host)) return "authority";
   const parts = host.replace(/^www\./, "").split(".");
   const root = parts[parts.length - (/\.(?:co|com|org|net)\.[a-z]{2}$/.test(host) ? 3 : 2)] || "";
