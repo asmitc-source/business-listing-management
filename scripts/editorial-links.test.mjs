@@ -18,7 +18,7 @@ test("authority and internal references stay follow", () => {
 test("manual classification preserves references and unknown citations", () => {
   assert.equal(resolveLinkRel("https://synup.com/research", "Study", "", "reference"), "");
   assert.equal(resolveLinkRel("https://new.example/article", "Study", "", "brand"), "nofollow");
-  assert.equal(resolveLinkRel("https://new.example/article", "Study"), "");
+  assert.equal(resolveLinkRel("https://new.example/article", "Study"), "nofollow");
   assert.equal(resolveLinkRel("https://google.com", "Google", "", "brand"), "");
   assert.equal(resolveLinkRel("https://synup.com", "Ad", "sponsored nofollow", "reference"), "sponsored nofollow");
 });
@@ -43,3 +43,14 @@ test("preserve sibling editorial references and independent review-directory cit
 });
 
 test("acquired vendor links and platform landing pages are classified as brand links", () => { assert.equal(resolveLinkRel("https://www.alchemer.com/chatmeter/","official Chatmeter by Alchemer platform page"),"nofollow"); assert.equal(resolveLinkRel("https://newvendor.example/platform/","Capabilities"),"nofollow"); });
+
+test("every unfamiliar external vendor defaults to nofollow, verified authorities stay follow",()=>{
+  for (const href of ["https://staragile.com/devops/devops-certification-training","https://support.workvivo.com/hc/en-us/articles/abc","https://www.microsoft.com/en-us/microsoft-viva/pricing","https://apple.com/newsroom/2026/03/business-product","https://get.nicejob.com/","https://data-axle.com/marketing-solutions/local-listings-management/","https://unknown-training-corp.example/insights/guide","https://google.com.fake.example/research","https://www.inventive.ai/case-studies/example","https://www.google.com/url?q=https%3A%2F%2Fstaragile.com%2F"]) {
+    const html='<a href="'+href+'">Documentation or reference</a>';
+    assert.match(applyEditorialLinkPolicy(html),/rel="nofollow"/,href);
+  }
+  for (const href of ["https://support.google.com/business","https://www.canada.ca/en/competition-bureau","https://www.iso.org/standard/27001","https://www.ama-assn.org/practice/ethics","https://www.americanbar.org/groups/","https://www.capterra.com/local-seo-tools-software/","https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx","https://www.microsoft.com/en-us/worklab/work-trend-index","https://learn.microsoft.com/en-us/training/","https://support.apple.com/guide/apple-business-connect","https://www.w3.org/TR/WCAG22/"]) {
+    const html='<a href="'+href+'">Source</a>';
+    assert.equal(applyEditorialLinkPolicy(html),html,href);
+  }
+});

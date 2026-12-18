@@ -74,7 +74,7 @@ export function RichEditor({
     <div className="overflow-hidden rounded-2xl border border-line bg-cream">
       <section id="outbound-link-seo" className="scroll-mt-24 border-b border-line bg-paper px-4 py-3 space-y-2" aria-label="Outbound link SEO">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div><h3 className="text-sm font-semibold">Outbound link SEO</h3><p className="text-xs text-muted mt-1">Brand links automatically nofollow. Authority and internal links stay follow.</p></div>
+          <div><h3 className="text-sm font-semibold">Outbound link SEO</h3><p className="text-xs text-muted mt-1">All commercial and unverified external links are nofollow by default. Verified authorities and internal links stay follow.</p></div>
           <span className="rounded-md bg-green-50 border border-green-200 px-2 py-1 text-xs font-semibold text-green-800">Automatic · On</span>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-live="polite"><span><b>{links.length}</b> external</span><span><b>{nofollow}</b> nofollow</span><span><b>{links.length - nofollow}</b> follow</span>{review > 0 && <span className="text-amber-700"><b>{review}</b> to review</span>}</div>
@@ -85,7 +85,7 @@ export function RichEditor({
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-medium truncate">{link.label}</div>
                   <div className="text-xs text-muted truncate" title={link.href}>{link.href}</div>
-                  <div className="text-xs text-muted">{link.kind === "authority" ? "Authority · Follow" : link.rel.split(/\s+/).includes("nofollow") ? "Nofollow" : link.kind === "review" && link.policy === "auto" ? "Review · Follow" : "Follow"}</div>
+                  <div className="text-xs text-muted">{link.kind === "review" && link.policy === "auto" ? "Review · Nofollow" : link.rel.split(/\s+/).includes("nofollow") ? "Nofollow" : link.kind === "authority" ? "Authority · Follow" : "Follow"}</div>
                 </div>
                 {link.kind !== "authority" && (
                   <select aria-label={`Link policy for ${link.label}`} className="rounded border border-line bg-paper px-2 py-1 text-xs" value={link.policy} onChange={e => setLinkPolicy(link.index, e.target.value as LinkPolicy)}>
