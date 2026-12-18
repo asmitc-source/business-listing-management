@@ -259,6 +259,7 @@ function WritePage() {
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">
         {form.id ? "Edit article" : "New article"}
       </h1>
+      <a href="#outbound-link-seo" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-paper px-4 py-3 text-sm"><strong>Outbound link SEO · Automatic on</strong><span className="text-brand font-semibold">Manage nofollow →</span></a>
 
       <div
         className={cn("desk-drop mt-6 rounded-2xl px-5 py-4", over && "is-over")}

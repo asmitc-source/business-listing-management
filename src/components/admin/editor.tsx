@@ -68,8 +68,37 @@ export function RichEditor({
     updateLinkList();
   }
 
+  const nofollow = links.filter(link => link.rel.split(/\s+/).includes("nofollow")).length;
+  const review = links.filter(link => link.kind === "review" && link.policy === "auto").length;
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-cream">
+      <section id="outbound-link-seo" className="scroll-mt-24 border-b border-line bg-paper px-4 py-3 space-y-2" aria-label="Outbound link SEO">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div><h3 className="text-sm font-semibold">Outbound link SEO</h3><p className="text-xs text-muted mt-1">Brand links automatically nofollow. Authority and internal links stay follow.</p></div>
+          <span className="rounded-md bg-green-50 border border-green-200 px-2 py-1 text-xs font-semibold text-green-800">Automatic · On</span>
+        </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-live="polite"><span><b>{links.length}</b> external</span><span><b>{nofollow}</b> nofollow</span><span><b>{links.length - nofollow}</b> follow</span>{review > 0 && <span className="text-amber-700"><b>{review}</b> to review</span>}</div>
+        {links.length === 0 ? <p className="text-xs text-muted">No outbound links yet. Highlight text and use the Link toolbar button, or import an article. Link settings will appear here.</p> :
+          <div className="max-h-64 overflow-y-auto space-y-2">
+            {links.map(link => (
+              <div key={link.index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line p-2">
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-medium truncate">{link.label}</div>
+                  <div className="text-xs text-muted truncate" title={link.href}>{link.href}</div>
+                  <div className="text-xs text-muted">{link.kind === "authority" ? "Authority · Follow" : link.rel.split(/\s+/).includes("nofollow") ? "Nofollow" : link.kind === "review" && link.policy === "auto" ? "Review · Follow" : "Follow"}</div>
+                </div>
+                {link.kind !== "authority" && (
+                  <select aria-label={`Link policy for ${link.label}`} className="rounded border border-line bg-paper px-2 py-1 text-xs" value={link.policy} onChange={e => setLinkPolicy(link.index, e.target.value as LinkPolicy)}>
+                    <option value="auto">Automatic</option>
+                    <option value="brand">Brand (nofollow)</option>
+                    <option value="reference">Reference (follow)</option>
+                  </select>
+                )}
+              </div>
+            ))}
+          </div>
+        }
+      </section>
       <div className="flex flex-wrap gap-1 border-b border-line px-2 py-2">
         <Tool icon={Bold} label="Bold" onClick={() => run("bold")} />
         <Tool icon={Italic} label="Italic" onClick={() => run("italic")} />
@@ -96,30 +125,7 @@ export function RichEditor({
         suppressContentEditableWarning
         onInput={() => { onChange(ref.current?.innerHTML ?? ""); updateLinkList(); }}
       />
-      {links.length > 0 && (
-        <section className="border-t border-line bg-paper px-4 py-3 space-y-2" aria-label="Article link SEO">
-          <h3 className="text-sm font-semibold">Outbound link SEO</h3>
-          <p className="text-xs text-muted">Brand links are automatically nofollow. Authoritative sources stay follow. Review unclassified links and choose Brand or Reference if needed.</p>
-          <div className="max-h-64 overflow-y-auto space-y-2">
-            {links.map(link => (
-              <div key={link.index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line p-2">
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-medium truncate">{link.label}</div>
-                  <div className="text-xs text-muted truncate" title={link.href}>{link.href}</div>
-                  <div className="text-xs text-muted">{link.kind === "authority" ? "Authority · Follow" : link.rel.split(/\s+/).includes("nofollow") ? "Nofollow" : link.kind === "review" && link.policy === "auto" ? "Review · Follow" : "Follow"}</div>
-                </div>
-                {link.kind !== "authority" && (
-                  <select aria-label={`Link policy for ${link.label}`} className="rounded border border-line bg-paper px-2 py-1 text-xs" value={link.policy} onChange={e => setLinkPolicy(link.index, e.target.value as LinkPolicy)}>
-                    <option value="auto">Automatic</option>
-                    <option value="brand">Brand (nofollow)</option>
-                    <option value="reference">Reference (follow)</option>
-                  </select>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+
     </div>
   );
 }
