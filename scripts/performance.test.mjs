@@ -44,3 +44,9 @@ test("critical text is visible immediately and font files are served locally", (
   assert.doesNotMatch(home, /import .*BLOG_POSTS|import .*toCard/);
   assert.match(read("src/routes/index.tsx"), /loader: \(\) => loadHomePage\(\)/);
 });
+
+test("sitewide footer excludes noindexed trial and compare routes", () => {
+  const footer = read("src/components/layout/site-footer.tsx");
+  assert.doesNotMatch(footer, /FOOTER\.compare|to="\/trial"|to="\/compare/);
+  for (const group of ["product", "resources", "company", "legal"]) assert.match(footer, new RegExp("FOOTER\\." + group));
+});

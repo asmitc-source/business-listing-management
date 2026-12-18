@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { FOOTER, SITE, SOCIAL_LINKS } from "@/lib/site";
 import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
 import type { FileRouteTypes } from "@/routeTree.gen";
 
 type AppPath = FileRouteTypes["to"];
@@ -28,14 +27,10 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <Button asChild size="md" className="mt-5">
-            <Link to="/trial">Start free trial</Link>
-          </Button>
         </div>
-        <div className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-4 lg:gap-x-14">
+        <div className="grid grid-cols-2 gap-x-10 gap-y-10 sm:grid-cols-3 lg:gap-x-14">
           <FooterCol title="Product" items={FOOTER.product} />
           <FooterCol title="Resources" items={FOOTER.resources} />
-          <FooterCol title="Compare" items={FOOTER.compare} />
           <FooterCol title="Company" items={[...FOOTER.company, ...FOOTER.legal]} />
         </div>
       </div>
