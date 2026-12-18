@@ -41,3 +41,5 @@ test("editor cleaning retains manual policy and rel across save", () => {
 test("preserve sibling editorial references and independent review-directory citations", () => {
   for (const href of ["https://locallistingsmanagement.co/article", "https://miidasu.co/blog/guide", "https://www.g2.com/categories/local-listing-management", "https://www.capterra.com/directory/33515/"]) assert.equal(resolveLinkRel(href, "source"), "");
 });
+
+test("acquired vendor links and platform landing pages are classified as brand links", () => { assert.equal(resolveLinkRel("https://www.alchemer.com/chatmeter/","official Chatmeter by Alchemer platform page"),"nofollow"); assert.equal(resolveLinkRel("https://newvendor.example/platform/","Capabilities"),"nofollow"); });

@@ -18,7 +18,7 @@ const AUTHORITY = [
 const BRANDS = [
   "synup", "yext", "inventive", "birdeye", "brightlocal", "uberall", "moz", "semrush",
   "whitespark", "rioseo", "reputation", "partoo", "localfalcon", "localsearchgrid", "localclarity", "localistico", "meetsoci", "mozlocal", "dataaxle", "localeze", "foursquare", "mapquest", "neustar", "opentable",
-  "gatherup", "reviewtrackers", "podium", "soci", "chatmeter", "vendasta", "yoast",
+  "alchemer", "profound", "tryprofound", "peec", "peecai", "scrunch", "localo", "georanker", "placescout", "nightwatch", "yelp", "tripadvisor", "trustpilot", "getweave", "writesonic", "gatherup", "reviewtrackers", "podium", "soci", "chatmeter", "vendasta", "yoast",
   "hubspot", "ahrefs", "g2", "capterra", "harness", "udemy", "edureka", "simplilearn", "coursera", "upgrad", "scaler", "intellipaat", "greatlearning", "pluralsight", "datacamp", "edx", "skillshare", "freecodecamp", "testbook",
 ];
 const GENERIC = new Set(["home", "blog", "source", "reference", "research", "study", "report", "website", "official", "support", "news", "data", "read", "docs"]);
@@ -49,7 +49,7 @@ export function classifyLink(href: string, label = ""): LinkKind {
   const anchor = normalize(label);
   const alternateBrand = brand.replace(/^(?:get|try|use|meet|join)/, "").replace(/(?:app|hq)$/, "");
   if (brand.length >= 3 && !GENERIC.has(brand) && (anchor === brand || (alternateBrand.length >= 3 && anchor === alternateBrand) || anchor === brand + "website" || anchor === "visit" + brand || anchor === brand + "pricing")) return "brand";
-  if (brand && /^(?:\/(?:pricing|demo|products?|solutions?|alternatives?|signup|trial)(?:\/|$))/.test(url.pathname)) return "brand";
+  if (brand && /^(?:\/(?:pricing|demo|products?|solutions?|platform|features|integrations?|plans|book-a-demo|alternatives?|signup|trial)(?:\/|$))/.test(url.pathname)) return "brand";
   return "review";
 }
 
