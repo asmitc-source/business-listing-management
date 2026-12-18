@@ -1,3 +1,4 @@
+import { resolveLinkRel } from "@/lib/content/editorial-links";
 import type { ReactNode } from "react";
 
 export function Markdown({ source }: { source: string }) {
@@ -121,7 +122,8 @@ function inline(text: string): ReactNode[] {
             key={k}
             href={href}
             className="font-semibold text-mint underline-offset-2 hover:underline"
-            {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+            {...(/^https?:\/\//i.test(href) ? { target: "_blank" } : {})}
+            rel={resolveLinkRel(href, label, /^https?:\/\//i.test(href) ? "noreferrer" : "") || undefined}
           >
             {label}
           </a>,
@@ -134,3 +136,4 @@ function inline(text: string): ReactNode[] {
   if (last < text.length) parts.push(text.slice(last));
   return parts;
 }
+

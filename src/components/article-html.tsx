@@ -1,3 +1,4 @@
+import { applyEditorialLinkPolicy } from "@/lib/content/editorial-links";
 import { ensureImageAlts } from "@/lib/cms/gdoc";
 import { repairArticleHtml } from "@/lib/content/repair-article-html";
 import { stripDuplicateHtmlOpener } from "@/lib/content/strip-duplicate-opener";
@@ -23,5 +24,6 @@ export function ArticleHtml({
   const stripped = answer ? stripDuplicateHtmlOpener(html, answer) : html;
   const repaired = repairArticleHtml(stripped);
   const body = ensureImageAlts(repaired, title || "article");
-  return <div className="article-html" dangerouslySetInnerHTML={{ __html: sanitize(body) }} />;
+  return <div className="article-html" dangerouslySetInnerHTML={{ __html: applyEditorialLinkPolicy(sanitize(body)) }} />;
 }
+

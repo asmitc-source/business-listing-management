@@ -1,3 +1,4 @@
+import { applyEditorialLinkPolicy, cleanLinkAttributes } from "@/lib/content/editorial-links";
 import { repairArticleHtml } from "@/lib/content/repair-article-html";
 /** Turn Google-exported / pasted HTML into clean article HTML (bold, italic, lists, headings, images). */
 
@@ -136,7 +137,7 @@ export function cleanArticleHtml(raw: string, opts?: { title?: string; fillEmpty
   html = html.replace(/<h1[^>]*>/gi, "<h2>").replace(/<\/h1>/gi, "</h2>");
   html = html.replace(/<h4[^>]*>/gi, "<h3>").replace(/<\/h4>/gi, "</h3>");
   html = html.replace(/<p[^>]*>/gi, "<p>").replace(/<h2[^>]*>/gi, "<h2>").replace(/<h3[^>]*>/gi, "<h3>");
-  html = html.replace(/<a [^>]*href="([^"]+)"[^>]*>/gi, '<a href="$1">');
+  html = cleanLinkAttributes(html);
   html = html.replace(/<li[^>]*>/gi, "<li>");
   html = html.replace(/<ul[^>]*>/gi, "<ul>").replace(/<ol[^>]*>/gi, "<ol>");
   html = html.replace(/<img([^>]*)\/?>/gi, (_all, attrs: string) => cleanImgTag(attrs));
@@ -145,7 +146,7 @@ export function cleanArticleHtml(raw: string, opts?: { title?: string; fillEmpty
   html = html.replace(/(<br\s*\/?>\s*){3,}/gi, "<br><br>");
   html = html.replace(/\n{3,}/g, "\n\n");
   void ALLOWED;
-  const cleaned = repairArticleHtml(html.trim());
+  const cleaned = applyEditorialLinkPolicy(repairArticleHtml(html.trim()));
   if (opts?.fillEmptyAlts === false) return cleaned;
   const title = (opts?.title || extractTitleFromHtml(cleaned) || "article").trim();
   return ensureImageAlts(cleaned, title);
@@ -165,3 +166,4 @@ export function googleDocId(input: string) {
 export function googleDocExportUrl(id: string) {
   return `https://docs.google.com/document/d/${id}/export?format=html`;
 }
+

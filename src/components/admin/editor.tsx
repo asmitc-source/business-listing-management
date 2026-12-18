@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Bold,
   Heading2,
@@ -10,6 +10,7 @@ import {
   Quote,
   RemoveFormatting,
 } from "lucide-react";
+import { classifyLink, resolveLinkRel, type LinkPolicy, type LinkKind } from "@/lib/content/editorial-links";
 import { cn } from "@/lib/utils";
 
 export function RichEditor({
@@ -22,11 +23,40 @@ export function RichEditor({
   placeholder?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [links, setLinks] = useState<{ index: number; href: string; label: string; kind: LinkKind; policy: LinkPolicy; rel: string }[]>([]);
+
+  function updateLinkList() {
+    const anchors = Array.from(ref.current?.querySelectorAll("a[href]") ?? []);
+    setLinks(anchors.map((a, index) => {
+      const href = a.getAttribute("href") || "";
+      const label = a.textContent?.trim() || href;
+      const kind = classifyLink(href, label);
+      const selected = a.getAttribute("data-link-policy");
+      const policy: LinkPolicy = selected === "brand" || selected === "reference" ? selected : "auto";
+      const rel = resolveLinkRel(href, label, a.getAttribute("rel") || "", policy);
+      return { index, href, label, kind, policy, rel };
+    }).filter(a => a.kind !== "internal"));
+  }
+
+  function setLinkPolicy(index: number, policy: LinkPolicy) {
+    const a = ref.current?.querySelectorAll("a[href]")[index];
+    if (!a || !ref.current) return;
+    if (policy === "auto") a.removeAttribute("data-link-policy");
+    else a.setAttribute("data-link-policy", policy);
+    const oldTokens = (a.getAttribute("rel") || "").split(/\s+/);
+    const oldRel = oldTokens.some(t => /^(sponsored|ugc)$/i.test(t)) ? oldTokens.join(" ") : oldTokens.filter(t => t.toLowerCase() !== "nofollow").join(" ");
+    const rel = resolveLinkRel(a.getAttribute("href") || "", a.textContent || "", oldRel, policy);
+    if (rel) a.setAttribute("rel", rel);
+    else a.removeAttribute("rel");
+    onChange(ref.current.innerHTML);
+    updateLinkList();
+  }
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (el.innerHTML !== value) el.innerHTML = value || "";
+    updateLinkList();
   }, [value]);
 
   function run(command: string, commandValue?: string) {
@@ -35,6 +65,7 @@ export function RichEditor({
     el.focus();
     document.execCommand(command, false, commandValue);
     onChange(el.innerHTML);
+    updateLinkList();
   }
 
   return (
@@ -63,8 +94,32 @@ export function RichEditor({
         contentEditable
         data-placeholder={placeholder ?? "Write the article. Highlight text to bold, italicize, or turn into a list."}
         suppressContentEditableWarning
-        onInput={() => onChange(ref.current?.innerHTML ?? "")}
+        onInput={() => { onChange(ref.current?.innerHTML ?? ""); updateLinkList(); }}
       />
+      {links.length > 0 && (
+        <section className="border-t border-line bg-paper px-4 py-3 space-y-2" aria-label="Article link SEO">
+          <h3 className="text-sm font-semibold">Outbound link SEO</h3>
+          <p className="text-xs text-muted">Brand links are automatically nofollow. Authoritative sources stay follow. Review unclassified links and choose Brand or Reference if needed.</p>
+          <div className="max-h-64 overflow-y-auto space-y-2">
+            {links.map(link => (
+              <div key={link.index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line p-2">
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-medium truncate">{link.label}</div>
+                  <div className="text-xs text-muted truncate" title={link.href}>{link.href}</div>
+                  <div className="text-xs text-muted">{link.kind === "authority" ? "Authority · Follow" : link.rel.split(/\s+/).includes("nofollow") ? "Nofollow" : link.kind === "review" && link.policy === "auto" ? "Review · Follow" : "Follow"}</div>
+                </div>
+                {link.kind !== "authority" && (
+                  <select aria-label={`Link policy for ${link.label}`} className="rounded border border-line bg-paper px-2 py-1 text-xs" value={link.policy} onChange={e => setLinkPolicy(link.index, e.target.value as LinkPolicy)}>
+                    <option value="auto">Automatic</option>
+                    <option value="brand">Brand (nofollow)</option>
+                    <option value="reference">Reference (follow)</option>
+                  </select>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -92,3 +147,4 @@ function Tool({
     </button>
   );
 }
+
